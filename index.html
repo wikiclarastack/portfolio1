@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crona Developer • Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #8e44ad;
+            --accent-glow: rgba(142, 68, 173, 0.5);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success: #00ff88;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(142, 68, 173, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(142, 68, 173, 0.15), transparent 40%);
+            z-index: -2;
+            animation: backgroundPulse 10s infinite alternate;
+        }
+
+        @keyframes backgroundPulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; opacity: 0.5; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 15px 0;
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900;
+            color: var(--accent); text-decoration: none; letter-spacing: 2px;
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            color: var(--text-primary); text-decoration: none; font-weight: 500;
+            font-size: 13px; transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 150px 20px 100px;
+        }
+
+        .hero-content { max-width: 1200px; margin: 0 auto; width: 100%; z-index: 1; }
+        
+        .hero-title { 
+            font-size: 5.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff 30%, var(--accent), #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 255, 136, 0.1); border: 1px solid var(--success);
+            padding: 6px 16px; border-radius: 50px; color: var(--success);
+            font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--success);
+        }
+        
+        .stats-box {
+            background: var(--card-bg); border: 1px solid var(--accent);
+            padding: 30px; border-radius: 24px; display: inline-block; margin-top: 30px;
+            backdrop-filter: blur(12px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative; overflow: hidden;
+        }
+        
+        .stats-box::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(142, 68, 173, 0.1) 0%, transparent 70%);
+            border-radius: 50%; animation: rotateGlow 10s linear infinite;
+        }
+
+        @keyframes rotateGlow { to { transform: rotate(360deg); } }
+
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { margin-bottom: 60px; text-align: center; }
+        .section-title { font-size: 3.2rem; font-weight: 800; color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.2); }
+        .accent-text { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg); border-radius: 28px; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid var(--border-color); padding: 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(142, 68, 173, 0.15), transparent 50%);
+            opacity: 0; transition: opacity 0.3s; z-index: -1;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card:hover { 
+            transform: translateY(-12px); 
+            border-color: var(--accent); 
+            box-shadow: 0 15px 40px rgba(142, 68, 173, 0.3);
+            background: rgba(142, 68, 173, 0.02);
+        }
+        
+        .card-img { width: 100%; height: 210px; object-fit: cover; border-radius: 18px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+
+        .btn {
+            padding: 16px 35px; border-radius: 14px; text-decoration: none;
+            display: inline-block; font-weight: 700; transition: 0.4s;
+            cursor: pointer; border: none; font-size: 1rem;
+            text-align: center;
+        }
+        .btn-primary { background: var(--accent); color: white; box-shadow: 0 8px 20px var(--accent-glow); }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 12px 30px var(--accent); background: #9b59b6; }
+
+        .btn-discord { background: #5865F2; color: white; margin-top: 25px; }
+
+        .advantage-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .advantage-icon { color: var(--success); font-size: 1.2rem; margin-top: 5px; text-shadow: 0 0 10px var(--success); }
+
+        .card-live-visits {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        @media (max-width: 768px) { .hero-title { font-size: 3.5rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">CRONA</a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#why-me">Why Me</a>
+                <a href="#projects">Portfolio</a>
+                <a href="#dreams">Goals</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="status-badge"><i class="fas fa-circle"></i> Currently Accepting Projects</div>
+            <h1 class="hero-title">Crona Developer</h1>
+            <p style="font-size: 1.7rem; color: var(--text-secondary); max-width: 900px; font-weight: 300;">
+                <b style="color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5);">6+ Years</b> of Professional Engineering. I build high-performance Roblox systems that handle millions of players.
+            </p>
+            
+            <div class="stats-box reveal active" style="z-index: 1;">
+                <h3 style="color: var(--accent); margin-bottom: 15px; font-weight: 700; text-shadow: 0 0 10px var(--accent);"><i class="fas fa-microchip"></i> Global Network Engagement</h3>
+                <div style="display: flex; gap: 50px; flex-wrap: wrap; position: relative; z-index: 1;">
+                    <div><p style="font-size: 0.8rem; letter-spacing: 1px; color: var(--text-secondary);">ACTIVE PLAYERS</p><span id="playing-count" style="font-size: 2.5rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.5);">20K</span></div>
+                    <div><p style="font-size: 0.8rem; letter-spacing: 1px; color: var(--text-secondary);">LIFETIME VISITS</p><span id="visits-count" style="font-size: 2.5rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.5);">Loading...</span></div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; position: relative; z-index: 1;" class="reveal active">
+                <a href="https://www.roblox.com/users/71866637/profile" target="_blank" class="btn btn-primary">Hire Me</a>
+                <a href="https://discord.gg/4uNWVnwMdR" target="_blank" class="btn btn-discord" style="margin-left: 15px;"><i class="fab fa-discord"></i> Studio</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-me" class="reveal">
+        <div class="section-header">
+            <h2 class="section-title">Why <span class="accent-text">Hire Me?</span></h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="advantage-item">
+                    <i class="fas fa-tachometer-alt advantage-icon"></i>
+                    <div><h3>Extreme Optimization</h3><p>Custom frameworks that reduce server lag and memory usage significantly.</p></div>
+                </div>
+                <div class="advantage-item">
+                    <i class="fas fa-lock advantage-icon"></i>
+                    <div><h3>Unbreakable Security</h3><p>Proprietary obfuscation and remote-event validation to stop modern exploits.</p></div>
+                </div>
+                <div class="advantage-item">
+                    <i class="fas fa-sync advantage-icon"></i>
+                    <div><h3>Scalability</h3><p>Code architectures designed to scale instantly to tens of thousands of players.</p></div>
+                </div>
+            </div>
+            <div class="card" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(142,68,173,0.1), transparent); border-color: rgba(142, 68, 173, 0.3);">
+                <div style="text-align: center;">
+                    <h2 style="font-size: 4rem; color: var(--accent); text-shadow: 0 0 20px var(--accent);">6+</h2>
+                    <p style="color: #fff;">Years of Luau/Web Experience</p>
+                    <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 10px;">Discord: cronadeveloper</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <div class="section-header">
+            <h2 class="section-title">Proven <span class="accent-text">Track Record</span></h2>
+        </div>
+        <div class="grid">
+            <div class="card" style="display: flex; flex-direction: column;">
+                <img src="https://tr.rbxcdn.com/180DAY-e640b4e4d607ef8db910b23b7adc09f4/768/432/Image/Webp/noFilter" class="card-img">
+                <h3 style="color: #fff;">Hypershot</h3>
+                <p style="flex-grow: 1;">Engineered core gameplay systems for this massive scale project. 750M+ Visits contribution.</p>
+                <div class="card-live-visits reveal active">
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0;"><i class="fas fa-eye" style="color: var(--accent);"></i> LIVE VISITS</p>
+                    <span id="card-hypershot-visits" style="font-weight: 700; color: #fff; font-size: 1.1rem;">Loading...</span>
+                </div>
+                <a href="https://www.roblox.com/games/17516596118/Hypershot" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 15px;">View Game</a>
+            </div>
+            <div class="card">
+                <img src="https://tr.rbxcdn.com/180DAY-073b4e46e6216145e9cd40fdcfb5a4a9/768/432/Image/Webp/noFilter" class="card-img">
+                <h3 style="color: #fff;">Catch a Brasilrot</h3>
+                <p>Innovative collection and data persistence mechanics. Integrated laboratory simulations.</p>
+                <a href="https://www.roblox.com/games/134181073453335/Catch-a-Brasilrot" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 15px;">Play Now</a>
+            </div>
+            <div class="card">
+                <img src="https://tr.rbxcdn.com/180DAY-d006baea70dc015028e3ec50dd3095fb/768/432/Image/Png/noFilter" class="card-img">
+                <h3 style="color: #fff;">Havana Roleplay</h3>
+                <p>Full-stack Roleplay systems. Economy, job frameworks, and dynamic UI systems.</p>
+                <a href="https://www.roblox.com/pt/games/72358924525153/Havana-Roleplay" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 15px;">Explore</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="dreams" class="reveal">
+        <div class="section-header">
+            <h2 class="section-title">Personal <span class="accent-text">Ambitions</span></h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <img src="https://i.pinimg.com/originals/16/80/76/1680763e0d91aafb3ddec53d52083f29.gif" class="card-img">
+                <h3 style="color: #fff;">Times Square, NYC</h3>
+                <p>Taking the studio to the billboard capital of the world.</p>
+            </div>
+            <div class="card">
+                <img src="https://www.muchbetteradventures.com/magazine/content/images/2019/07/12105605/Northern-lights-tromso-istock-MuYeeTing-1600x1068.jpg" class="card-img">
+                <h3 style="color: #fff;">Northern Lights</h3>
+                <p>Hunting the Aurora Borealis across the skies of Norway.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e3/e3/43/e3e343dedc8e89d1219e7fc290c12d83.jpg" class="card-img">
+                <h3 style="color: #fff;">Christmas in NYC</h3>
+                <p>The dream of spending the holiday season in Manhattan's winter wonderland.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 100 }, "color": { "value": "#8e44ad" },
+                "opacity": { "value": 0.3 }, "size": { "value": 2 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#8e44ad", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1 }
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        const universeId = "5995470825";
+        const proxyUrl = "https://api.allorigins.win/get?url=";
+        const apiUrl = `https://games.roblox.com/v1/games?universeIds=${universeId}`;
+
+        async function updateRobloxStats() {
+            try {
+                const response = await fetch(proxyUrl + encodeURIComponent(apiUrl));
+                const data = await response.json();
+                const gameData = JSON.parse(data.contents).data[0];
+                const formattedVisits = gameData.visits.toLocaleString();
+                document.getElementById('visits-count').innerText = formattedVisits;
+                document.getElementById('card-hypershot-visits').innerText = formattedVisits;
+            } catch (error) { 
+                console.error("API Error", error);
+                document.getElementById('visits-count').innerText = "750M+";
+            }
+        }
+        updateRobloxStats();
+        setInterval(updateRobloxStats, 30000);
+    </script>
+</body>
+</html>
